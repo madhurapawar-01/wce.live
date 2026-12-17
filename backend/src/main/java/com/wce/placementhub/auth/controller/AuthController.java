@@ -1,6 +1,8 @@
 package com.wce.placementhub.auth.controller;
 
 import com.wce.placementhub.auth.dto.AuthResponse;
+import com.wce.placementhub.auth.dto.LoginRequest;
+import com.wce.placementhub.auth.dto.LoginResponse;
 import com.wce.placementhub.auth.dto.RegisterRequest;
 import com.wce.placementhub.auth.service.AuthService;
 import com.wce.placementhub.common.response.ApiResponse;
@@ -33,4 +35,19 @@ public class AuthController {
                         response
                 ));
     }
+
+    @PostMapping("/login")
+public ResponseEntity<ApiResponse<LoginResponse>> login(
+        @Valid @RequestBody LoginRequest request) {
+
+    LoginResponse response = authService.login(request);
+
+    return ResponseEntity.ok(
+            new ApiResponse<>(
+                    true,
+                    "Login successful",
+                    response
+            )
+    );
+}
 }
