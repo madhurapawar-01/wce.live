@@ -15,10 +15,11 @@ const sections = [
     path: '/admin/placements',
   },
   {
-    title: 'Experience Moderation',
-    description: 'Review student experiences before publishing.',
-    icon: '📋',
-  },
+  title: 'Experience Moderation',
+  description: 'Review student experiences before publishing.',
+  icon: '📋',
+  path: '/admin/moderation',
+},
 ]
 
 function AdminDashboardPage() {

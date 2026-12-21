@@ -16,6 +16,7 @@ import AdminCompaniesPage from './pages/AdminCompaniesPage'
 
 import AdminPlacementsPage from './pages/AdminPlacementsPage'
 import PlacementsPage from './pages/PlacementsPage'
+import AdminModerationPage from './pages/AdminModerationPage'
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
             <Route path="/admin" element={<AdminDashboardPage />} />
 <Route path="/admin/companies" element={<AdminCompaniesPage />} />
            <Route path="/admin/placements" element={<AdminPlacementsPage />} />
+           <Route path="/admin/moderation" element={<AdminModerationPage />} />
           </Route>
         </Route>
 
