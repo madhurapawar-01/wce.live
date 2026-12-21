@@ -62,4 +62,17 @@ public class PlacementController {
                 placementService.createPlacement(placement, companyId)
         );
     }
+
+    @PutMapping("/{id}")
+public ApiResponse<PlacementResponse> updatePlacement(
+        @PathVariable UUID id,
+        @RequestParam UUID companyId,
+        @RequestBody Placement placement) {
+
+    return new ApiResponse<>(
+            true,
+            "Placement updated successfully",
+            placementService.updatePlacement(id, placement, companyId)
+    );
+}
 }

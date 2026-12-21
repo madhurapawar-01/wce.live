@@ -14,6 +14,9 @@ import ProtectedRoute from './components/ProtectedRoute'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import AdminCompaniesPage from './pages/AdminCompaniesPage'
 
+import AdminPlacementsPage from './pages/AdminPlacementsPage'
+import PlacementsPage from './pages/PlacementsPage'
+
 function App() {
   return (
     <BrowserRouter>
@@ -24,13 +27,14 @@ function App() {
           <Route path="/companies/:id" element={<CompanyProfilePage />} />
           <Route path="/experiences" element={<ExperiencesPage />} />
           <Route path="/tales" element={<ComingSoonPage title="Tales" />} />
-          <Route path="/placements" element={<ComingSoonPage title="Placements" />} />
+          <Route path="/placements" element={<PlacementsPage />} />
           <Route path="/login" element={<AuthPage />} />
           <Route path="/submit-experience" element={<SubmitExperiencePage />} />
 
           <Route element={<ProtectedRoute requiredRole="ADMIN" />}>
             <Route path="/admin" element={<AdminDashboardPage />} />
 <Route path="/admin/companies" element={<AdminCompaniesPage />} />
+           <Route path="/admin/placements" element={<AdminPlacementsPage />} />
           </Route>
         </Route>
 

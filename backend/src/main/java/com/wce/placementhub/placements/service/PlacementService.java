@@ -6,8 +6,8 @@ import com.wce.placementhub.companies.entity.Company;
 import com.wce.placementhub.companies.repository.CompanyRepository;
 import com.wce.placementhub.placements.entity.Placement;
 import com.wce.placementhub.placements.repository.PlacementRepository;
-import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -52,8 +52,8 @@ public class PlacementService {
     }
 
     @Transactional
-public PlacementResponse createPlacement(
-        Placement placement, UUID companyId) {
+    public PlacementResponse createPlacement(
+            Placement placement, UUID companyId) {
 
         Company company = companyRepository.findById(companyId)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -61,6 +61,32 @@ public PlacementResponse createPlacement(
                 ));
 
         placement.setCompany(company);
+
+        return toResponse(placementRepository.save(placement));
+    }
+
+    @Transactional
+    public PlacementResponse updatePlacement(
+            UUID id, Placement updatedPlacement, UUID companyId) {
+
+        Placement placement = placementRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        NOT_FOUND, "Placement not found"
+                ));
+
+        Company company = companyRepository.findById(companyId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        NOT_FOUND, "Company not found"
+                ));
+
+        placement.setCompany(company);
+        placement.setTitle(updatedPlacement.getTitle());
+        placement.setDescription(updatedPlacement.getDescription());
+        placement.setEligibilityCriteria(updatedPlacement.getEligibilityCriteria());
+        placement.setJobRole(updatedPlacement.getJobRole());
+        placement.setPackageDetails(updatedPlacement.getPackageDetails());
+        placement.setPlacementYear(updatedPlacement.getPlacementYear());
+        placement.setStatus(updatedPlacement.getStatus());
 
         return toResponse(placementRepository.save(placement));
     }

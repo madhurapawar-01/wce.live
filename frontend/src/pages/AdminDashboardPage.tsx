@@ -12,6 +12,7 @@ const sections = [
     title: 'Placements',
     description: 'Manage placement drives and job details.',
     icon: '💼',
+    path: '/admin/placements',
   },
   {
     title: 'Experience Moderation',
@@ -55,7 +56,9 @@ function AdminDashboardPage() {
                 </p>
 
                 <p className="mt-5 text-xs text-blue-600 dark:text-blue-400">
-                  {section.path ? 'Manage companies →' : 'Coming next'}
+                  {section.path
+  ? `Manage ${section.title.toLowerCase()} →`
+  : 'Coming next'}
                 </p>
               </>
             )
