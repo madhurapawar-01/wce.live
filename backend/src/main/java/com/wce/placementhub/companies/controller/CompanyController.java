@@ -49,4 +49,16 @@ public class CompanyController {
                 companyService.createCompany(company)
         );
     }
+
+    @PutMapping("/{id}")
+public ApiResponse<Company> updateCompany(
+        @PathVariable UUID id,
+        @RequestBody Company company) {
+
+    return new ApiResponse<>(
+            true,
+            "Company updated successfully",
+            companyService.updateCompany(id, company)
+    );
+}
 }

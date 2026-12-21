@@ -86,6 +86,18 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/moderation/**").hasRole("ADMIN")
 
+.requestMatchers(
+    HttpMethod.POST,
+    "/api/companies",
+    "/api/companies/**"
+).hasRole("ADMIN")
+
+.requestMatchers(
+    HttpMethod.PUT,
+    "/api/companies",
+    "/api/companies/**"
+).hasRole("ADMIN")
+
                 .anyRequest().authenticated()
             )
 

@@ -45,4 +45,38 @@ public class CompanyService {
 
         return companyRepository.save(company);
     }
+
+    public Company updateCompany(UUID id, Company updatedCompany) {
+
+    Company existingCompany = getCompanyById(id);
+
+    boolean duplicate = companyRepository.findAll().stream()
+            .anyMatch(company ->
+                    !company.getId().equals(id)
+                    && company.getName().equalsIgnoreCase(
+                            updatedCompany.getName()
+                    )
+            );
+
+    if (duplicate) {
+        throw new ResponseStatusException(
+                CONFLICT, "Company already exists"
+        );
+    }
+
+    if (updatedCompany.getName() == null
+            || updatedCompany.getName().isBlank()) {
+        throw new ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST,
+                "Company name is required"
+        );
+    }
+
+    existingCompany.setName(updatedCompany.getName().trim());
+    existingCompany.setDescription(updatedCompany.getDescription());
+    existingCompany.setWebsite(updatedCompany.getWebsite());
+    existingCompany.setIndustry(updatedCompany.getIndustry());
+
+    return companyRepository.save(existingCompany);
+}
 }

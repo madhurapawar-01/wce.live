@@ -14,6 +14,12 @@ interface AuthResponse {
 
 interface LoginResponse {
   token: string
+  id: string
+  name: string
+  email: string
+  role: string
+  status: string
+  createdAt: string
 }
 
 function AuthPage() {
@@ -43,7 +49,20 @@ function AuthPage() {
 
         localStorage.setItem('wce-token', response.token)
 
-        navigate('/')
+localStorage.setItem(
+  'wce-user',
+  JSON.stringify({
+    id: response.id,
+    name: response.name,
+    email: response.email,
+    role: response.role,
+    status: response.status,
+  })
+)
+
+navigate(
+  response.role === 'ADMIN' ? '/admin' : '/'
+)
       } else {
         await apiRequest<AuthResponse>('/auth/register', {
           method: 'POST',

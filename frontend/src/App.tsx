@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import HomePage from './pages/HomePage'
@@ -9,6 +10,9 @@ import NotFoundPage from './pages/NotFoundPage'
 import AuthPage from './pages/AuthPage'
 import SubmitExperiencePage from './pages/SubmitExperiencePage'
 import ComingSoonPage from './pages/ComingSoonPage'
+import ProtectedRoute from './components/ProtectedRoute'
+import AdminDashboardPage from './pages/AdminDashboardPage'
+import AdminCompaniesPage from './pages/AdminCompaniesPage'
 
 function App() {
   return (
@@ -23,7 +27,13 @@ function App() {
           <Route path="/placements" element={<ComingSoonPage title="Placements" />} />
           <Route path="/login" element={<AuthPage />} />
           <Route path="/submit-experience" element={<SubmitExperiencePage />} />
+
+          <Route element={<ProtectedRoute requiredRole="ADMIN" />}>
+            <Route path="/admin" element={<AdminDashboardPage />} />
+<Route path="/admin/companies" element={<AdminCompaniesPage />} />
+          </Route>
         </Route>
+
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
